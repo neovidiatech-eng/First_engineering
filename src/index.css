@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+
+  --color-brand-navy: #063970;
+  --color-brand-blue: #1e81b0;
+  --color-brand-orange: #e28743;
+  --color-brand-peach: #eab676;
+  --color-brand-sky: #76b5c5;
+  --color-brand-dark: #21130d;
+  --color-brand-rust: #873e23;
+  --color-brand-bone: #eeeee4;
+  --color-brand-light: #abdbe3;
+  --color-brand-navy-alt: #154c79;
+
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-bone text-brand-dark font-sans antialiased relative;
+  }
+  body::before {
+    content: "";
+    @apply absolute inset-0 opacity-10 pointer-events-none -z-10 bg-[radial-gradient(#063970_1px,transparent_1px)] bg-[size:24px_24px];
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight text-brand-navy;
+  }
+}
+
+.glass-card {
+  @apply bg-white/50 backdrop-blur-md border border-white p-6 shadow-xl;
+}
+
+.btn-primary {
+  @apply px-8 py-3 bg-brand-navy text-white font-semibold rounded-md shadow-lg transition-all hover:bg-brand-navy-alt hover:shadow-brand-navy/30 active:scale-95 flex items-center justify-center gap-2;
+}
+
+.btn-secondary {
+  @apply px-8 py-3 border-2 border-brand-navy text-brand-navy font-semibold rounded-md transition-all hover:bg-brand-navy hover:text-white active:scale-95 flex items-center justify-center;
+}
+
+.section-padding {
+  @apply py-20 md:py-28;
+}
+
+.container-custom {
+  @apply max-w-7xl mx-auto px-6 sm:px-8 lg:px-12;
+}
+
+.card-geometric {
+  @apply bg-white p-8 rounded-xl shadow-sm border-b-4 border-brand-navy hover:shadow-md transition-shadow;
+}
