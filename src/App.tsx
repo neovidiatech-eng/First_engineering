@@ -48,9 +48,16 @@ const Navbar = () => {
     <nav className={`fixed w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-white shadow-md py-3' : 'bg-white border-b border-brand-navy/10 py-4'}`}>
       <div className="container-custom flex justify-between items-center">
         <Link to="/" className="flex items-center gap-2 md:gap-3 group">
-          <div className="w-30 h-14 md:w-40 md:h-14 bg-brand-navy rounded-md flex items-center justify-center transition-transform group-hover:rotate-225">
-            <img src="/logos.png" alt="Logo" className="w-full h-full md:w-full md:h-full object-contain" />
+        <div className='flex items-center gap-2'>
+            <div className="w-30 h-14 md:w-40 md:h-14 bg-brand-navy rounded-md flex items-center justify-center">
+              <img src="/logos.png" alt="Logo" className="w-full h-full md:w-full md:h-full object-contain" />
+            </div>
+            <div>
+              <span className="text-brand-navy font-extrabold text-2xl">FIRST</span>
+              <p className='text-brand-orange font-extrabold text-sm'>ENGINEERING SERVICE</p>
+            </div>
           </div>
+          
           {/* <span className="text-lg sm:text-xl md:text-2xl font-display font-extrabold tracking-tight text-brand-navy">
             FIRST <span className="text-brand-orange uppercase"> ENGINEERING</span>
           </span> */}
@@ -210,6 +217,29 @@ export default function App() {
         <Footer />
         <div className="h-2 bg-brand-orange w-full shrink-0"></div>
       </div>
+
+      {/* Fixed WhatsApp Button */}
+      <a
+        href="https://wa.me/971569720678"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat on WhatsApp"
+        className="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-[#25D366] text-white rounded-full shadow-2xl shadow-[#25D366]/40 hover:shadow-[#25D366]/60 transition-all duration-300 group overflow-hidden"
+        style={{ height: '56px', paddingLeft: '16px', paddingRight: '16px' }}
+      >
+        {/* Pulse ring */}
+        <span className="absolute inset-0 rounded-full bg-[#25D366] opacity-30 animate-ping pointer-events-none" />
+
+        {/* WhatsApp SVG Icon */}
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 32 32"
+          className="w-7 h-7 shrink-0 relative z-10"
+          fill="currentColor"
+        >
+          <path d="M16 0C7.164 0 0 7.163 0 16c0 2.825.738 5.476 2.027 7.788L0 32l8.418-2.004A15.93 15.93 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.3a13.27 13.27 0 0 1-6.77-1.852l-.485-.29-5.003 1.19 1.247-4.877-.316-.5A13.23 13.23 0 0 1 2.7 16C2.7 8.655 8.655 2.7 16 2.7S29.3 8.655 29.3 16 23.345 29.3 16 29.3zm7.273-9.874c-.398-.2-2.355-1.162-2.72-1.295-.364-.132-.63-.2-.895.2-.265.397-1.027 1.295-1.26 1.56-.232.265-.464.298-.862.1-.398-.2-1.68-.619-3.2-1.977-1.183-1.057-1.981-2.363-2.213-2.761-.232-.397-.025-.612.174-.81.18-.178.398-.464.597-.696.2-.232.265-.398.398-.663.132-.265.066-.497-.033-.696-.1-.2-.895-2.157-1.227-2.954-.323-.774-.65-.67-.895-.682-.232-.011-.497-.014-.762-.014-.265 0-.696.1-1.06.497-.364.398-1.392 1.36-1.392 3.317s1.425 3.847 1.624 4.112c.2.265 2.803 4.279 6.79 5.998.95.41 1.69.655 2.268.838.953.303 1.82.26 2.506.158.764-.114 2.355-.963 2.687-1.893.333-.93.333-1.727.232-1.893-.1-.166-.364-.265-.762-.464z" />
+        </svg>
+      </a>
     </Router>
   );
 }
